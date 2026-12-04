@@ -1,0 +1,69 @@
+(function () {
+  function initPicturesCarousel() {
+    const slides = Array.from(document.querySelectorAll(".pictures-slide"));
+    const prevBtn = document.querySelector(".pictures-carousel .carousel-prev");
+    const nextBtn = document.querySelector(".pictures-carousel .carousel-next");
+    const currentEl = document.querySelector(".pictures-current");
+    const totalEl = document.querySelector(".pictures-total");
+
+    if (!slides.length || !prevBtn || !nextBtn) return;
+
+    let currentIndex = 0;
+
+    if (totalEl) {
+      totalEl.textContent = String(slides.length);
+    }
+
+    function showSlide(index) {
+      const nextIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === nextIndex);
+      });
+      currentIndex = nextIndex;
+      if (currentEl) {
+        currentEl.textContent = String(currentIndex + 1);
+      }
+    }
+
+    prevBtn.addEventListener("click", () => showSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => showSlide(currentIndex + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        showSlide(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        showSlide(currentIndex + 1);
+      }
+    });
+
+    let touchStartX = 0;
+    const frame = document.querySelector(".pictures-frame");
+    if (frame) {
+      frame.addEventListener(
+        "touchstart",
+        (event) => {
+          touchStartX = event.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+      frame.addEventListener(
+        "touchend",
+        (event) => {
+          const delta = event.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(delta) < 40) return;
+          if (delta > 0) showSlide(currentIndex - 1);
+          else showSlide(currentIndex + 1);
+        },
+        { passive: true }
+      );
+    }
+
+    showSlide(0);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPicturesCarousel);
+  } else {
+    initPicturesCarousel();
+  }
+})();

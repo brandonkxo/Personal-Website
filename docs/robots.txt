@@ -18,3 +18,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /pictures/
+Disallow: /pictures
