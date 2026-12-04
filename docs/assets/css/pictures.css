@@ -43,6 +43,40 @@ body {
   width: 0px;
 }
 
+/* Take over the viewport so MkDocs chrome can't push the carousel off-center */
+body:has(.pictures-page) {
+  overflow: hidden !important;
+}
+
+body:has(.pictures-page) .md-container,
+body:has(.pictures-page) .md-main,
+body:has(.pictures-page) .md-main__inner,
+body:has(.pictures-page) .md-content,
+body:has(.pictures-page) .md-content__inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+body:has(.pictures-page) .md-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+}
+
+body:has(.pictures-page) .md-tabs,
+body:has(.pictures-page) .md-sidebar,
+body:has(.pictures-page) .md-footer,
+body:has(.pictures-page) .md-top,
+body:has(.pictures-page) .md-content__inner > h1 {
+  display: none !important;
+}
+
 .md-main__inner {
   margin: 0;
   min-height: 100vh;
@@ -181,27 +215,38 @@ body {
 }
 
 .content-container.pictures-page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 6.5em 1.5em 3em;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .pictures-carousel {
-  width: 100%;
-  display: flex;
+  width: auto;
+  max-width: min(100vw - 2rem, 520px);
+  display: flex !important;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: auto;
 }
 
 .pictures-stage {
   position: relative;
-  width: min(100%, 520px, calc((100vh - 10rem) * 0.75));
+  width: min(100vw - 2rem, 520px, calc((100dvh - 5rem) * 0.75));
 }
 
 /* Fixed frame so every slide is the same size */
@@ -276,10 +321,6 @@ body {
 }
 
 @media (max-width: 860px) {
-  .content-container.pictures-page {
-    padding-top: 5.5em;
-  }
-
   .carousel-prev {
     left: 0.25rem;
   }
@@ -298,12 +339,12 @@ body {
     font-size: 1.6rem;
   }
 
-  .content-container.pictures-page {
-    padding: 5em 1rem 2.5em;
+  .pictures-carousel {
+    max-width: min(100vw - 1.5rem, 420px);
   }
 
   .pictures-stage {
-    width: min(100%, 420px, calc((100vh - 8rem) * 0.75));
+    width: min(100vw - 1.5rem, 420px, calc((100dvh - 4.5rem) * 0.75));
   }
 
   .pictures-frame {
