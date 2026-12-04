@@ -233,12 +233,12 @@ body:has(.pictures-page) .md-content__inner > h1 {
 
 .pictures-carousel {
   width: auto;
-  max-width: min(100vw - 2rem, 520px);
+  max-width: min(100vw - 2rem, 460px);
   display: flex !important;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.9rem;
   margin: 0 !important;
   padding: 0 !important;
   pointer-events: auto;
@@ -246,7 +246,7 @@ body:has(.pictures-page) .md-content__inner > h1 {
 
 .pictures-stage {
   position: relative;
-  width: min(100vw - 2rem, 520px, calc((100dvh - 5rem) * 0.75));
+  width: min(100vw - 2rem, 460px, calc((100dvh - 7rem) * 0.72));
 }
 
 /* Fixed frame so every slide is the same size */
@@ -340,11 +340,11 @@ body:has(.pictures-page) .md-content__inner > h1 {
   }
 
   .pictures-carousel {
-    max-width: min(100vw - 1.5rem, 420px);
+    max-width: min(100vw - 1.5rem, 360px);
   }
 
   .pictures-stage {
-    width: min(100vw - 1.5rem, 420px, calc((100dvh - 4.5rem) * 0.75));
+    width: min(100vw - 1.5rem, 360px, calc((100dvh - 6rem) * 0.72));
   }
 
   .pictures-frame {
