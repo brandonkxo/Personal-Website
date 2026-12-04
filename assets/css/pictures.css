@@ -1,0 +1,359 @@
+/* Pictures carousel page — equal-size slides, home-style arrows */
+
+body {
+  background-color: #ffffff !important;
+}
+
+:root {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color--lightest: #ffffff;
+  --duration: 1s;
+  --nav-duration: calc(var(--duration) / 4);
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --space: 1rem;
+  --font-size: 1em;
+  --line-height: 1.5;
+  --inputicon: hsla(0, 0%, 0%, 0.87);
+  --toggledinputicon: white;
+  --formbg: hsla(0, 0%, 0%, 0.25);
+  --formhover: hsla(0, 0%, 0%, 0.32);
+  --toggledform: hsla(0, 0%, 100%, 0.12);
+  --toggledformhover: hsla(0, 0%, 100%, 0.3);
+  --avatar: url("../../assets/images/index/avatarboth.svg");
+}
+
+.logo {
+  width: 80px;
+  height: 120px;
+  background-image: var(--avatar);
+  background-size: contain;
+  background-repeat: no-repeat;
+  display: inline-block;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    display: none;
+  }
+}
+
+.md-sidebar {
+  width: 0px;
+}
+
+/* Take over the viewport so MkDocs chrome can't push the carousel off-center */
+body:has(.pictures-page) {
+  overflow: hidden !important;
+}
+
+body:has(.pictures-page) .md-container,
+body:has(.pictures-page) .md-main,
+body:has(.pictures-page) .md-main__inner,
+body:has(.pictures-page) .md-content,
+body:has(.pictures-page) .md-content__inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+body:has(.pictures-page) .md-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+}
+
+body:has(.pictures-page) .md-tabs,
+body:has(.pictures-page) .md-sidebar,
+body:has(.pictures-page) .md-footer,
+body:has(.pictures-page) .md-top,
+body:has(.pictures-page) .md-content__inner > h1 {
+  display: none !important;
+}
+
+.md-main__inner {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.md-source {
+  color: var(--md-default-fg-color);
+}
+
+.toggle .socialsparent {
+  display: none;
+}
+
+.close {
+  display: none;
+}
+
+.toggle .close {
+  display: flex;
+}
+
+.toggle .menu {
+  display: none;
+}
+
+.md-header__button.md-icon[for="__search"] {
+  color: var(--md-default-fg-color);
+}
+
+.toggle .md-header__button.md-icon[for="__search"] {
+  color: var(--md-default-bg-color);
+}
+
+.md-search__input + .md-search__icon {
+  color: var(--inputicon);
+}
+
+.toggle .md-search__input + .md-search__icon {
+  color: var(--toggledinputicon);
+}
+
+.md-search__form {
+  background-color: var(--formbg);
+}
+
+.md-search__form:hover {
+  background-color: var(--formhover);
+}
+
+.toggle .md-search__form {
+  background-color: var(--toggledform);
+}
+
+.toggle .md-search__form:hover {
+  background-color: var(--toggledformhover);
+}
+
+.menu {
+  display: flex;
+}
+
+.blur-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(0);
+  transition: opacity 0.3s ease, backdrop-filter 0.3s ease;
+  z-index: 5;
+}
+
+.toggle .blur-overlay {
+  opacity: 1;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.main-navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--nav-duration) var(--ease);
+}
+
+.main-navigation:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.main-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 8em 4em 0;
+}
+
+.main-navigation li {
+  margin: 0.35em 0;
+  pointer-events: auto;
+}
+
+.main-navigation a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  font-family: "Crimson Pro", serif;
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.main-navigation a:hover {
+  opacity: 1;
+}
+
+.navnum {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.55em;
+  margin-right: 0.6em;
+  opacity: 0.7;
+}
+
+.toggle .main-navigation {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toggle .main-navigation a {
+  color: var(--md-default-bg-color);
+}
+
+.content-container.pictures-page {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pictures-carousel {
+  width: auto;
+  max-width: min(100vw - 2rem, 460px);
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: auto;
+}
+
+.pictures-stage {
+  position: relative;
+  width: min(100vw - 2rem, 460px, calc((100dvh - 7rem) * 0.72));
+}
+
+/* Fixed frame so every slide is the same size */
+.pictures-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #f3f3f3;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-default-fg-color) 12%, transparent);
+}
+
+/* Beat Material .md-typeset img { height: auto } so cover fills the frame */
+.md-typeset .pictures-slide,
+.pictures-frame .pictures-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center;
+  margin: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.md-typeset .pictures-slide.active,
+.pictures-frame .pictures-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 2rem;
+  color: var(--md-default-fg-color);
+  opacity: 0.4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 10;
+  padding: 1rem;
+}
+
+.carousel-arrow:hover {
+  opacity: 0.8;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+  left: -0.25rem;
+}
+
+.carousel-next {
+  right: -0.25rem;
+}
+
+.pictures-counter {
+  margin: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  opacity: 0.45;
+}
+
+@media (max-width: 860px) {
+  .carousel-prev {
+    left: 0.25rem;
+  }
+
+  .carousel-next {
+    right: 0.25rem;
+  }
+}
+
+@media (max-width: 695px) {
+  .main-navigation ul {
+    padding: 5em 1.5em 0;
+  }
+
+  .main-navigation a {
+    font-size: 1.6rem;
+  }
+
+  .pictures-carousel {
+    max-width: min(100vw - 1.5rem, 360px);
+  }
+
+  .pictures-stage {
+    width: min(100vw - 1.5rem, 360px, calc((100dvh - 6rem) * 0.72));
+  }
+
+  .pictures-frame {
+    border-radius: 18px;
+  }
+
+  .carousel-arrow {
+    font-size: 1.5rem;
+    padding: 0.75rem;
+    opacity: 0.55;
+  }
+}
