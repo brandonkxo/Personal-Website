@@ -8,6 +8,23 @@
 
     if (!slides.length || !prevBtn || !nextBtn) return;
 
+    const frame = document.querySelector(".pictures-frame");
+
+    // Fisher–Yates shuffle so each page load shows a fresh order
+    for (let i = slides.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = slides[i];
+      slides[i] = slides[j];
+      slides[j] = temp;
+    }
+
+    if (frame) {
+      slides.forEach((slide, i) => {
+        slide.dataset.index = String(i);
+        frame.appendChild(slide);
+      });
+    }
+
     let currentIndex = 0;
 
     if (totalEl) {
@@ -37,7 +54,6 @@
     });
 
     let touchStartX = 0;
-    const frame = document.querySelector(".pictures-frame");
     if (frame) {
       frame.addEventListener(
         "touchstart",
