@@ -52,7 +52,7 @@ hide:
         </button>
 
         <div class="pictures-frame">
-          <img class="pictures-slide active" src="/assets/images/pictures/01.jpg" alt="Handheld orange fixture with a pink pad over a red bin" data-title="" data-index="0">
+          <img class="pictures-slide active" src="/assets/images/pictures/01.jpg" alt="Flexible Abrade Head" data-title="Flexible Abrade Head" data-index="0">
           <img class="pictures-slide" src="/assets/images/pictures/02.jpg" alt="GE Fridge Automation" data-title="GE Fridge Automation" data-index="1">
           <img class="pictures-slide" src="/assets/images/pictures/03.jpg" alt="GE Fridge Automation" data-title="GE Fridge Automation" data-index="2">
           <img class="pictures-slide" src="/assets/images/pictures/04.jpg" alt="GE Fridge Automation" data-title="GE Fridge Automation" data-index="3">
