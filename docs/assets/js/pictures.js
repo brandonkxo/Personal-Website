@@ -5,6 +5,7 @@
     const nextBtn = document.querySelector(".pictures-carousel .carousel-next");
     const currentEl = document.querySelector(".pictures-current");
     const totalEl = document.querySelector(".pictures-total");
+    const titleEl = document.querySelector(".pictures-title");
 
     if (!slides.length || !prevBtn || !nextBtn) return;
 
@@ -39,6 +40,9 @@
       currentIndex = nextIndex;
       if (currentEl) {
         currentEl.textContent = String(currentIndex + 1);
+      }
+      if (titleEl) {
+        titleEl.textContent = slides[nextIndex].dataset.title || "";
       }
     }
 
